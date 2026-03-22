@@ -1,0 +1,22 @@
+{
+    "manifest_version": 3,
+    "name": "Shopify App Detector",
+    "version": "1.0.0",
+    "description": "Detects if a website is built on Shopify.",
+    "permissions": ["activeTab", "scripting"],
+    "host_permissions": ["<all_urls>"], 
+    "action": {
+        "default_icon": "icons/default.png",
+        "default_title": "Shopify App Detector"
+    },
+    
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js", "banner.js"]
+        }
+    ]
+}
